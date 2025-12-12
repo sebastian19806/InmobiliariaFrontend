@@ -1,0 +1,103 @@
+/* NAVBAR GENERAL */
+.nav {
+  width: 100%;
+  background-color: #0D6EFD;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* LOGO */
+.logo {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* LINKS DESKTOP */
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
+/* HAMBURGUESA (OCULTA EN DESKTOP) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.line {
+  width: 28px;
+  height: 3px;
+  background: white;
+  transition: 0.3s;
+}
+
+/* Animación hamburguesa */
+.line.open:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.line.open:nth-child(2) {
+  opacity: 0;
+}
+
+.line.open:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* =============================
+        RESPONSIVE
+============================= */
+@media (max-width: 768px) {
+  /* Mostrar botón hamburguesa */
+  .hamburger {
+    display: flex;
+  }
+
+  /* Ocultar menú por defecto */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    right: 0;
+    background: #0D6EFD;
+    width: 100%;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 0;
+    gap: 15px;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.2);
+  }
+
+  /* Menú activo */
+  .nav-links.active {
+    display: flex;
+  }
+}
